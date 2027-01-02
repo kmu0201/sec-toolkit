@@ -409,8 +409,8 @@ if (ROOT / "manifest.json").exists():
 if not all((ROOT / f).is_file() for f in ["icon-192.png", "icon-512.png", "icon-maskable-192.png", "icon-maskable-512.png", "apple-touch-icon.png"]):
     errors.append("PWA: 아이콘 파일 누락")
 sw_js = (ROOT / "sw.js").read_text(encoding="utf-8") if (ROOT / "sw.js").is_file() else ""
-if "const VERSION = 'v18';" not in sw_js:
-    errors.append("PWA sw.js: VERSION v18 아님")
+if "const VERSION = 'v19';" not in sw_js:
+    errors.append("PWA sw.js: VERSION v19 아님")
 pwa_core = re.findall(r"'\./[^']*'", sw_js.split("const CORE = [")[1].split("];")[0]) if "const CORE = [" in sw_js else []
 if not (len(pwa_core) >= 10 and all(c == "'./'" or (ROOT / c.strip("'").split("?")[0].lstrip("./")).exists() for c in pwa_core)):
     errors.append(f"PWA sw.js: 프리캐시 CORE {len(pwa_core)}개 중 없는 로컬 파일 존재")
@@ -418,8 +418,8 @@ if "'./guide-ports.html'" not in pwa_core:
     errors.append("PWA sw.js: 프리캐시 CORE에 guide-ports.html 누락")
 if "'./phishing-check.html'" not in pwa_core:
     errors.append("PWA sw.js: 프리캐시 CORE에 phishing-check.html 누락")
-if "'./style.css?v=18'" not in pwa_core or "'./app.js?v=18'" not in pwa_core or "'./pwa.js?v=18'" not in pwa_core or "'./phishing.js?v=18'" not in pwa_core:
-    errors.append("PWA sw.js: CORE CSS·JS ?v=18 버전 불일치")
+if "'./style.css?v=19'" not in pwa_core or "'./app.js?v=19'" not in pwa_core or "'./pwa.js?v=19'" not in pwa_core or "'./phishing.js?v=19'" not in pwa_core:
+    errors.append("PWA sw.js: CORE CSS·JS ?v=19 버전 불일치")
 if "request.destination === 'style'" not in sw_js or "request.destination === 'script'" not in sw_js or "isCode" not in sw_js:
     errors.append("PWA sw.js: CSS·JS network-first 누락")
 if "./manifest.json" in sw_js or "manifest.json" in sw_js.split("const CORE = [")[1].split("];")[0]:
@@ -443,9 +443,9 @@ for pname in pwa_pages + ['404.html']:
         errors.append(f"PWA {pname}: 헤더 설치 링크(https://modudot.com/install) 1개 누락 또는 옛 숨김 버튼 잔존")
     if pname != '404.html':
         if not ('<link rel="apple-touch-icon" href="./apple-touch-icon.png">' in body
-                and '<script src="./pwa.js?v=18" defer></script>' in body):
-            errors.append(f"PWA {pname}: apple 아이콘·pwa.js?v=18 연결 누락")
-print(f"PWA 검사: 헤더 설치 링크(/install) · sw.js v18 오프라인 캐시 · 페이지 {len(pwa_pages)}개")
+                and '<script src="./pwa.js?v=19" defer></script>' in body):
+            errors.append(f"PWA {pname}: apple 아이콘·pwa.js?v=19 연결 누락")
+print(f"PWA 검사: 헤더 설치 링크(/install) · sw.js v19 오프라인 캐시 · 페이지 {len(pwa_pages)}개")
 
 # 통일 헤더: 모두닷 홈과 같은 유리 네이비 1줄 (기존 2단 헤더·초록 버튼 제거)
 css = (ROOT / "style.css").read_text(encoding="utf-8")

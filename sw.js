@@ -10,7 +10,7 @@
  *  - 다른 도메인(AdSense 등) 요청은 가로채지 않고 그대로 네트워크로 보냅니다.
  *  - 캐시 이름에 버전을 붙여, 새 워커가 설치되면 옛 캐시는 지웁니다.
  */
-const VERSION = 'v18';
+const VERSION = 'v19';
 const CACHE = 'modudot-networktool-' + VERSION;
 
 const CORE = [
@@ -21,10 +21,10 @@ const CORE = [
   './terms.html',
   './guide-ports.html',
   './phishing-check.html',
-  './style.css?v=18',
-  './app.js?v=18',
-  './phishing.js?v=18',
-  './pwa.js?v=18',
+  './style.css?v=19',
+  './app.js?v=19',
+  './phishing.js?v=19',
+  './pwa.js?v=19',
   './favicon.svg',
   './icon-192.png',
   './icon-512.png',

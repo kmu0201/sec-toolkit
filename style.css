@@ -1433,3 +1433,24 @@ table.data td.dim { color: var(--muted); }
 
 /* ── 대기업 톤: 라인 SVG 아이콘 정렬 보조 ── */
 .tool-tab .tool-icon svg { width: 18px; height: 18px; display: block; }
+
+/* 쿠키·맞춤형 광고 안내 — 첫 방문 1회, 슬림 하단 고지 (루트 modudot.com 과 동일 톤) */
+.ck-note {
+  position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 90;
+  max-width: 720px; margin: 0 auto;
+  display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap;
+  background: var(--surface); border: 1px solid var(--border-strong); border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: 12px 14px; font-size: 0.82rem; line-height: 1.55; color: var(--text-2);
+}
+.ck-note .ck-text { margin: 0; flex: 1 1 260px; min-width: 0; }
+.ck-note a { color: var(--brand-2); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.ck-note .ck-ok {
+  flex: 0 0 auto; margin-left: auto; min-width: 64px; padding: 8px 16px;
+  border: 0; border-radius: 10px; background: var(--accent); color: #fff;
+  font: inherit; font-size: 0.82rem; font-weight: 700; line-height: 1.2; cursor: pointer;
+}
+.ck-note .ck-ok:hover, .ck-note .ck-ok:focus-visible { background: var(--accent-dark); }
+html[data-theme="dark"] .ck-note .ck-ok { color: #04241b; }
+@media (max-width: 480px) { .ck-note { left: 8px; right: 8px; bottom: 8px; padding: 11px 12px; } }
+@media print { .ck-note { display: none !important; } }
