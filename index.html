@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.google.com https://*.google.co.kr https://*.doubleclick.net https://*.googleadservices.com https://*.adtrafficquality.google https://*.gstatic.com https://static.cloudflareinsights.com https://fundingchoicesmessages.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://cloudflareinsights.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.google.com https://*.google.co.kr https://*.doubleclick.net https://*.googleadservices.com https://*.adtrafficquality.google https://*.gstatic.com; frame-src https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.adtrafficquality.google https://*.googleadservices.com https://*.gstatic.com; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self' blob:">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>네트워크·보안 도구 — CIDR·포트 방화벽·IOC·JWT·비밀번호·피싱 링크 진단 | 모두닷</title>
-<meta name="description" content="관제·인프라 실무자를 위한 무료 도구 6종. CIDR/서브넷 계산기, 포트 60종 방화벽 정책 조회, 로그 IOC 추출, Base64·JWT·SHA-256, 비밀번호 생성기, 피싱 문자·의심 링크 진단기. 모든 입력은 브라우저 안에서만 처리됩니다.">
+<title>네트워크·보안 도구 — CIDR·포트·IOC·JWT·피싱·메일헤더·정규식·해시 | 모두닷</title>
+<meta name="description" content="관제·인프라 실무자를 위한 무료 도구 9종. CIDR/서브넷 계산, 포트·방화벽 조회, 로그 IOC 추출, 인코딩·JWT·해시, 비밀번호 생성, 피싱 링크 진단, 이메일 헤더 분석, 정규식 테스터, 파일 해시 비교. 모든 입력은 브라우저 안에서만 처리됩니다.">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#0b2545">
 <meta name="author" content="kmu0201">
@@ -14,15 +14,15 @@
 <link rel="canonical" href="https://networktool.modudot.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="모두닷">
-<meta property="og:title" content="네트워크·보안 도구 — CIDR·포트 방화벽·IOC·JWT·비밀번호·피싱 링크 진단 | 모두닷">
-<meta property="og:description" content="CIDR 계산, 포트·방화벽 정책, 로그 IOC 추출, 인코딩·JWT·해시, 비밀번호 생성, 피싱 문자·의심 링크 진단까지. 100% 브라우저 내 처리.">
+<meta property="og:title" content="네트워크·보안 도구 — CIDR·포트·IOC·JWT·피싱·메일헤더·정규식·해시 | 모두닷">
+<meta property="og:description" content="CIDR 계산, 포트·방화벽, IOC 추출, 인코딩·JWT·해시, 비밀번호, 피싱 링크 진단, 이메일 헤더 분석, 정규식 테스터, 파일 해시 비교까지. 100% 브라우저 내 처리.">
 <meta property="og:url" content="https://networktool.modudot.com/">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="네트워크·보안 도구 — CIDR·포트 방화벽·IOC·JWT·비밀번호·피싱 링크 진단 | 모두닷">
+<meta name="twitter:title" content="네트워크·보안 도구 — CIDR·포트·IOC·JWT·피싱·메일헤더·정규식·해시 | 모두닷">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-<link rel="stylesheet" href="./style.css?v=19">
+<link rel="stylesheet" href="./style.css?v=20">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3354868182171200" crossorigin="anonymous"></script>
 <meta name="google-adsense-account" content="ca-pub-3354868182171200">
 <script>
@@ -48,7 +48,7 @@
       "@id": "https://networktool.modudot.com/#app",
       "name": "모두닷 네트워크·보안 도구",
       "url": "https://networktool.modudot.com/",
-      "description": "CIDR/서브넷 계산기, 포트·방화벽 정책 조회, 로그 IOC 추출기, 인코딩·JWT·해시, 비밀번호 생성기, 피싱 문자·의심 링크 진단기 6종을 제공하는 무료 웹 도구",
+      "description": "CIDR/서브넷 계산기, 포트·방화벽 정책 조회, 로그 IOC 추출기, 인코딩·JWT·해시, 비밀번호 생성기, 피싱 문자·의심 링크 진단기, 이메일 헤더 분석기, 정규식 테스터·치환기, 파일·텍스트 해시 비교기 9종을 제공하는 무료 웹 도구",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Any (웹 브라우저)",
       "inLanguage": "ko-KR",
@@ -61,7 +61,10 @@
         "관제·로그 IOC 추출기",
         "Base64·URL 인코딩, JWT 디코더, SHA-256/SHA-512 해시",
         "비밀번호 생성기 & 강도 체크",
-        "피싱 문자·의심 링크 즉시 진단(퓨니코드·단축 URL·사칭 도메인·유사 도메인·긴급 압박 문구)"
+        "피싱 문자·의심 링크 즉시 진단(퓨니코드·단축 URL·사칭 도메인·유사 도메인·긴급 압박 문구)",
+        "이메일 헤더 분석(SPF·DKIM·DMARC 판정·Received 홉 경로·지연 시간·Reply-To 불일치)",
+        "정규식 테스터·치환기(실시간 하이라이트·캡처 그룹·치환 미리보기·실무 프리셋)",
+        "파일·텍스트 해시와 무결성 비교(SHA-256·SHA-512·SHA-1·MD5)"
       ],
       "author": { "@type": "Person", "name": "kmu0201", "url": "https://github.com/kmu0201" },
       "isPartOf": { "@type": "WebSite", "@id": "https://modudot.com/#website", "name": "모두닷", "alternateName": ["modudot", "modudot.com"], "url": "https://modudot.com/" }
@@ -152,6 +155,9 @@
           <a href="./index.html#codec">인코딩·JWT·해시</a>
           <a href="./index.html#password">비밀번호 생성기</a>
           <a href="./phishing-check.html">피싱 문자·링크 진단</a>
+          <a href="./email-header.html">이메일 헤더 분석기</a>
+          <a href="./regex.html">정규식 테스터·치환기</a>
+          <a href="./hash.html">파일·텍스트 해시 비교</a>
           <a href="https://modudot.com/about">사이트 소개</a>
           <p class="nav-more-title">안내</p>
           <a href="./guide-ports.html">네트워크 포트 가이드</a>
@@ -171,7 +177,7 @@
     <div class="wrap hero-inner">
       <span class="eyebrow">100% 브라우저 내 처리 · 입력값 서버 전송 없음</span>
       <h1>네트워크·보안 도구</h1>
-      <p class="lead">서브넷 계산부터 포트·방화벽 권장 정책, 로그 IOC 추출, 인코딩·JWT·해시, 비밀번호 생성, 피싱 문자·의심 링크 진단까지. 관제와 인프라 현장에서 자주 쓰는 도구 6종을 한 페이지에서 바로 사용합니다.</p>
+      <p class="lead">서브넷 계산부터 포트·방화벽 권장 정책, 로그 IOC 추출, 인코딩·JWT·해시, 비밀번호 생성, 피싱 문자·의심 링크 진단, 이메일 헤더 분석, 정규식 테스터·치환기, 파일·텍스트 해시 비교까지. 관제와 인프라 현장에서 자주 쓰는 도구 9종을 브라우저 안에서 바로 사용합니다.</p>
     </div>
   </section>
 
@@ -666,9 +672,24 @@
           <h3><a href="./phishing-check.html">🛡️ 피싱 문자·링크 진단</a></h3>
           <p>카톡·문자로 받은 의심 문구나 URL을 붙여넣어 사칭 도메인 불일치, 단축 URL, 유사 도메인, 긴급 압박 문구를 정적 패턴으로 점검하고 위험 점수와 대응 방법을 확인합니다. 입력값은 서버로 보내지 않고 링크를 실제로 열지도 않습니다.</p>
         </div>
+        <div class="card">
+          <h3><a href="./email-header.html">📧 이메일 헤더 분석</a></h3>
+          <p>메일 원문 헤더(.eml)를 붙여넣으면 SPF·DKIM·DMARC 판정 · Received 홉 경로와 지연 시간·발신 IP·Reply-To 불일치를 정리합니다. 수신 서버가 남긴 인증 결과 헤더만 읽고 DNS 조회나 서버 전송은 하지 않습니다.</p>
+        </div>
+        <div class="card">
+          <h3><a href="./regex.html">🧩 정규식 테스터·치환기</a></h3>
+          <p>정규식 패턴과 플래그(g/i/m/s), 테스트 문자열을 넣으면 일치 부분을 실시간 하이라이트하고 캡처 그룹 표와 치환 결과를 보여 줍니다. IPv4·이메일·URL·날짜·전화 프리셋과 ReDoS 방지 시간 제한을 갖췄습니다.</p>
+        </div>
+        <div class="card">
+          <h3><a href="./hash.html">#️⃣ 파일·텍스트 해시 비교</a></h3>
+          <p>텍스트나 파일을 브라우저에서 SHA-256·SHA-512·SHA-1·MD5로 해시하고, 공개된 기대 해시값을 붙여넣으면 일치/불일치를 판정합니다. 파일은 서버로 업로드되지 않고 기기 안에서만 읽습니다.</p>
+        </div>
       </div>
       <div class="related mt-16">
         <a href="./phishing-check.html">피싱 문자·의심 링크 즉시 진단기 — 위험 점수·신호등 확인</a>
+        <a href="./email-header.html">이메일 헤더 분석기 — SPF·DKIM·DMARC 판정·Received 경로</a>
+        <a href="./regex.html">정규식(Regex) 테스터·치환기 — 하이라이트·캡처 그룹</a>
+        <a href="./hash.html">파일·텍스트 해시 계산기 — SHA-256·무결성 비교</a>
         <a href="./guide-ports.html">실전 가이드: 자주 쓰는 네트워크 포트와 방화벽 점검 체크리스트</a>
       </div>
     </div>
@@ -713,12 +734,15 @@
           <span class="brand-mark" aria-hidden="true">m</span>
           <span class="brand-text">모두닷<small>네트워크·보안 도구</small></span>
         </a>
-        <p class="small" style="margin-top:12px;color:#a9c1dd;">관제·인프라 현장에서 자주 쓰는 계산·조회·변환 도구 6종을 브라우저 안에서만 동작하도록 모은 무료 도구 모음입니다.</p>
+        <p class="small" style="margin-top:12px;color:#a9c1dd;">관제·인프라 현장에서 자주 쓰는 계산·조회·변환·검증 도구 9종을 브라우저 안에서만 동작하도록 모은 무료 도구 모음입니다.</p>
       </div>
       <div>
         <h3>도구</h3>
         <ul>
           <li><a href="./phishing-check.html">피싱 문자·링크 진단</a></li>
+          <li><a href="./email-header.html">이메일 헤더 분석기</a></li>
+          <li><a href="./regex.html">정규식 테스터·치환기</a></li>
+          <li><a href="./hash.html">파일·텍스트 해시 비교</a></li>
           <li><a href="./index.html#cidr">CIDR / 서브넷 계산기</a></li>
           <li><a href="./index.html#ports">포트·방화벽 조회</a></li>
           <li><a href="./index.html#ioc">관제·로그 IOC 추출</a></li>
@@ -740,13 +764,13 @@
     </div>
     <div class="footer-bottom">
       <span>© <span class="js-year">2027</span> 모두닷 · 네트워크·보안 도구. 계산·조회 결과는 참고용입니다.</span>
-      <span>최종 검토일 2027-01-02 · 100% 클라이언트 사이드</span>
+      <span>최종 검토일 2027-01-03 · 100% 클라이언트 사이드</span>
     </div>
   </div>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="./app.js?v=19"></script>
-<script src="./pwa.js?v=19" defer></script>
+<script src="./app.js?v=20"></script>
+<script src="./pwa.js?v=20" defer></script>
 </body>
 </html>

@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.google.com https://*.google.co.kr https://*.doubleclick.net https://*.googleadservices.com https://*.adtrafficquality.google https://*.gstatic.com https://static.cloudflareinsights.com https://fundingchoicesmessages.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://cloudflareinsights.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.google.com https://*.google.co.kr https://*.doubleclick.net https://*.googleadservices.com https://*.adtrafficquality.google https://*.gstatic.com; frame-src https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.adtrafficquality.google https://*.googleadservices.com https://*.gstatic.com; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self' blob:">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>파일·텍스트 해시 계산기 — SHA-256·SHA-512·SHA-1·MD5 무결성 비교 | 모두닷</title>
+<meta name="description" content="텍스트나 파일을 브라우저에서 SHA-256·SHA-512·SHA-1·MD5로 해시하고, 기대 해시값과 일치 여부를 판정합니다. 100% 기기 내 처리, 서버 업로드 없음.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0b2545">
+<meta name="author" content="kmu0201">
+<meta name="naver-site-verification" content="b91d85d70157504c393241995574faa257875d1c" />
+<link rel="canonical" href="https://networktool.modudot.com/hash.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="모두닷">
+<meta property="og:title" content="파일·텍스트 해시 계산기 — SHA-256·SHA-512·SHA-1·MD5 무결성 비교 | 모두닷">
+<meta property="og:description" content="텍스트나 파일을 브라우저에서 SHA-256·SHA-512·SHA-1·MD5로 해시하고, 기대 해시값과 일치 여부를 판정합니다. 100% 기기 내 처리, 서버 업로드 없음.">
+<meta property="og:url" content="https://networktool.modudot.com/hash.html">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="파일·텍스트 해시 계산기 — SHA-256·SHA-512·SHA-1·MD5 무결성 비교 | 모두닷">
+<meta name="twitter:description" content="텍스트나 파일을 브라우저에서 SHA-256·SHA-512·SHA-1·MD5로 해시하고, 기대 해시값과 일치 여부를 판정합니다. 100% 기기 내 처리, 서버 업로드 없음.">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="stylesheet" href="./style.css?v=20">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3354868182171200" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-3354868182171200">
+<script>
+/* 테마 선적용(깜빡임 방지). 저장된 값이 없으면 시스템 설정을 따른다. */
+(function () {
+  try {
+    var saved = localStorage.getItem("sec-toolkit-theme");
+    var theme = saved === "dark" || saved === "light"
+      ? saved
+      : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", theme);
+  } catch (e) {
+    document.documentElement.setAttribute("data-theme", "light");
+  }
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://networktool.modudot.com/hash.html#app",
+      "name": "파일·텍스트 해시 계산기 & 무결성 비교기",
+      "url": "https://networktool.modudot.com/hash.html",
+      "description": "파일이나 텍스트를 브라우저 안에서 SHA-256·SHA-512·SHA-1·MD5로 해시하고, 기대 해시값을 붙여넣어 일치 여부를 판정하는 무료 무결성 검증 도구",
+      "applicationCategory": "SecurityApplication",
+      "operatingSystem": "Any (웹 브라우저)",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "텍스트·파일 드래그&드롭 또는 파일 선택으로 해시 계산",
+        "SHA-256·SHA-512·SHA-1(Web Crypto)과 MD5(순수 JS) 동시 계산",
+        "기대 해시값 길이로 알고리즘(MD5·SHA-1·SHA-256·SHA-512) 자동 판별",
+        "일치/불일치 신호등 판정과 기대값·계산값 대조",
+        "100% 기기 내 처리, 파일 업로드·서버 전송 없음"
+      ],
+      "author": { "@type": "Person", "name": "kmu0201", "url": "https://github.com/kmu0201" },
+      "isPartOf": { "@type": "WebSite", "@id": "https://modudot.com/#website", "name": "모두닷", "alternateName": ["modudot", "modudot.com"], "url": "https://modudot.com/" },
+      "publisher": { "@type": "Organization", "@id": "https://modudot.com/#organization", "name": "모두닷", "alternateName": ["modudot", "modudot.com"], "url": "https://modudot.com/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "네트워크·보안 도구", "item": "https://networktool.modudot.com/" },
+        { "@type": "ListItem", "position": 2, "name": "파일·텍스트 해시 계산기 & 무결성 비교기", "item": "https://networktool.modudot.com/hash.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://networktool.modudot.com/hash.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "파일이 서버로 업로드되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 선택하거나 끌어다 놓은 파일은 브라우저 메모리에서만 읽어 Web Crypto와 순수 JS로 해시를 계산하며, 파일 내용이 어떤 서버로도 전송·저장되지 않습니다. 외부 요청은 페이지 광고(Google AdSense) 스크립트뿐입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "MD5도 계산해 주는데 써도 되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "MD5는 빠르고 널리 쓰이지만 충돌 공격이 쉽게 가능해 비밀번호·전자서명 같은 보안 용도로는 쓰면 안 됩니다. 다만 오래된 배포 페이지가 MD5만 공개한 경우처럼 기존 파일의 무결성(다운로드가 깨지지 않았는지) 확인용으로는 쓸 수 있습니다. 새로 검증 값을 만들 때는 SHA-256을 권장합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "기대 해시값은 어떻게 붙여넣어야 하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "대소문자, 공백, 줄바꿈, 콜론(-)과 'SHA256:' 같은 접두어를 무시하고 비교합니다. 붙여넣은 값의 길이가 32자면 MD5, 40자면 SHA-1, 64자면 SHA-256, 128자면 SHA-512로 알고리즘을 자동 판별합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "같은 텍스트인데 해시가 다르게 나와요.",
+          "acceptedAnswer": { "@type": "Answer", "text": "해시는 바이트 단위로 계산하므로 줄바꿈(CRLF/LF), 끝의 공백·개행, BOM, 한글 인코딩(UTF-8)이 다르면 결과가 달라집니다. 텍스트가 아니라 파일이면 압축 여부나 파일 내용도 확인하세요. 텍스트 해시는 UTF-8 바이트 기준입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "얼마나 큰 파일까지 해시할 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "파일은 100MB까지 지원합니다. Web Crypto가 파일 전체 바이트를 한 번에 메모리에 올려 계산하기 때문입니다. 100MB를 넘는 파일은 운영체제 명령줄 도구(예: certutil, shasum)를 사용하세요." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="https://modudot.com/" aria-label="모두닷 홈">
+      <span class="brand-mark" aria-hidden="true">m</span>
+      <span class="brand-text">모두닷</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a class="pwa-install-btn" href="https://modudot.com/install" aria-label="모두닷 앱 설치 안내"><svg class="pwa-install-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg><span class="pwa-install-text">설치</span></a>
+      <details class="nav-tools">
+        <summary>전체 도구 <span class="nav-caret" aria-hidden="true">▾</span></summary>
+        <div class="nav-menu nav-menu-tools" id="modudot-menu-life">
+          <div class="modudot-menu-group" role="group" aria-labelledby="modudot-cat-life">
+            <span class="modudot-menu-title" id="modudot-cat-life">💰 생활·금융</span>
+            <a href="https://calculator.modudot.com/">생활·금융 계산기</a>
+            <a href="https://doccheck.modudot.com/">계약·서류 점검</a>
+            <a href="https://exchange.modudot.com/">오늘 환율</a>
+          </div>
+          <div class="modudot-menu-group" role="group" aria-labelledby="modudot-cat-doc">
+            <span class="modudot-menu-title" id="modudot-cat-doc">📁 문서·이미지</span>
+            <a href="https://imagetool.modudot.com/">이미지 편집기</a>
+            <a href="https://pdftool.modudot.com/">PDF 생성·편집기</a>
+            <a href="https://sheettool.modudot.com/">엑셀·CSV 변환기</a>
+          </div>
+          <div class="modudot-menu-group" role="group" aria-labelledby="modudot-cat-biz">
+            <span class="modudot-menu-title" id="modudot-cat-biz">💼 비즈니스</span>
+            <a href="https://qrtool.modudot.com/">QR 생성기</a>
+            <a href="https://seotool.modudot.com/">SEO·마케팅 도구</a>
+            <a href="https://networktool.modudot.com/" aria-current="page">네트워크·보안 도구</a>
+          </div>
+        </div>
+      </details>
+      <a class="nav-link" href="./guide-ports.html">가이드</a>
+      <a class="nav-link" href="https://modudot.com/about">소개</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="다크 모드로 전환" title="테마 전환"><svg class="ico-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8.2 8.2 0 1 0 10.5 10.5z"/></svg><svg class="ico-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg></button>
+      <details class="nav-more">
+        <summary>메뉴 <span class="nav-caret" aria-hidden="true">▾</span></summary>
+        <div class="nav-more-menu" id="site-menu">
+          <p class="nav-more-title">도구</p>
+          <a href="./index.html#cidr">서브넷 계산기 (CIDR)</a>
+          <a href="./index.html#ports">포트·방화벽 조회</a>
+          <a href="./index.html#ioc">관제·로그 IOC 추출</a>
+          <a href="./index.html#codec">인코딩·JWT·해시</a>
+          <a href="./index.html#password">비밀번호 생성기</a>
+          <a href="./phishing-check.html">피싱 문자·링크 진단</a>
+          <a href="./email-header.html">이메일 헤더 분석기</a>
+          <a href="./regex.html">정규식 테스터·치환기</a>
+          <a href="./hash.html">파일·텍스트 해시 비교</a>
+          <a href="https://modudot.com/about">사이트 소개</a>
+          <p class="nav-more-title">안내</p>
+          <a href="./guide-ports.html">네트워크 포트 가이드</a>
+          <a href="./privacy.html">개인정보 처리방침</a>
+          <a href="./terms.html">이용약관</a>
+          <button type="button" class="nav-more-action theme-toggle" id="theme-toggle-mobile" aria-label="다크 모드로 전환"><svg class="ico-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8.2 8.2 0 1 0 10.5 10.5z"/></svg><svg class="ico-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg><span class="theme-label">다크 모드로 전환</span></button>
+        </div>
+      </details>
+      <button class="nav-mobile-toggle" type="button" id="navMobileToggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-menu"><span aria-hidden="true"></span></button>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <span class="eyebrow">100% 기기 내 처리 · 파일 업로드 없음 · 서버 전송 0</span>
+      <h1>파일·텍스트 해시 계산기 &amp; 무결성 비교기</h1>
+      <p class="lead">텍스트나 파일을 브라우저에서 SHA-256·SHA-512·SHA-1·MD5로 한 번에 해시하고, 기대 해시값을 붙여넣으면 길이로 알고리즘을 판별해 일치 여부를 신호등으로 판정합니다. 파일은 어디에도 업로드되지 않습니다.</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <!-- Google AdSense Slot: 도구 상단 (히어로 아래, 반응형 디스플레이) -->
+    <div class="ad-slot" data-ad-slot="hash-top" aria-hidden="true"></div>
+  </div>
+
+  <section class="section tool-section" id="tool" aria-labelledby="tool-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2 id="tool-title">해시할 대상과 기대 해시값</h2>
+          <p>텍스트를 입력하거나 파일을 끌어다 놓으면 즉시 계산합니다. 입력값은 브라우저 밖으로 나가지 않습니다.</p>
+        </div>
+        <span class="privacy-note">서버 전송 0 · 업로드 0</span>
+      </div>
+
+      <div class="panel hash-panel">
+        <div class="panel-head">
+          <h2>해시 계산 · 무결성 비교</h2>
+          <span class="hint">SHA는 Web Crypto · MD5는 순수 JS</span>
+        </div>
+        <div class="panel-body">
+          <p class="callout warn"><strong>안내:</strong> 해시는 파일·텍스트 내용이 한 글자라도 다르면 완전히 다른 값이 됩니다. 다운로드가 깨지지 않았는지 확인하는 무결성 검증용이며, 해시가 일치해도 그 파일이 안전하다는 뜻은 아닙니다. MD5·SHA-1은 보안 용도로 쓰지 마세요.</p>
+
+          <div class="hash-tabs" role="tablist" aria-label="해시 대상 선택">
+            <button type="button" class="hash-tab" role="tab" id="hash-tab-text" aria-controls="hash-panel-text" aria-selected="true" data-mode="text">텍스트</button>
+            <button type="button" class="hash-tab" role="tab" id="hash-tab-file" aria-controls="hash-panel-file" aria-selected="false" tabindex="-1" data-mode="file">파일 (드래그&amp;드롭)</button>
+          </div>
+
+          <div id="hash-panel-text" role="tabpanel" aria-labelledby="hash-tab-text">
+            <div class="field">
+              <label for="hash-text">해시할 텍스트 (UTF-8)</label>
+              <textarea id="hash-text" class="mono-input" rows="5" placeholder="해시할 문자열을 입력하세요. 예: hello" autocomplete="off" spellcheck="false" aria-describedby="hash-text-help"></textarea>
+              <span class="help" id="hash-text-help">줄바꿈·공백도 해시 값에 포함됩니다. 한글은 UTF-8 바이트로 계산합니다.</span>
+            </div>
+          </div>
+
+          <div id="hash-panel-file" role="tabpanel" aria-labelledby="hash-tab-file" hidden>
+            <div class="hash-drop" id="hash-drop">
+              <p class="hash-drop-title">파일을 여기로 끌어다 놓으세요</p>
+              <p class="phishing-small">또는 아래 버튼으로 선택 · 최대 100MB · 파일은 서버로 전송되지 않습니다</p>
+              <label class="btn btn-secondary btn-sm hash-file-btn" for="hash-file">파일 선택</label>
+              <input type="file" id="hash-file" class="hash-file-input" aria-describedby="hash-file-info">
+              <p class="phishing-small" id="hash-file-info" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="phishing-samples" aria-label="예시">
+            <span class="phishing-small">예시:</span>
+            <button type="button" class="btn btn-secondary btn-sm" id="hash-sample-match">예시 넣기 (일치)</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="hash-sample-mismatch">예시 넣기 (불일치)</button>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-ghost" id="hash-clear">지우기</button>
+          </div>
+
+          <p class="rx-status" id="hash-status" aria-live="polite"></p>
+          <p class="callout warn" id="hash-crypto-note" hidden></p>
+          <div class="empty-box" id="hash-empty">텍스트를 입력하거나 파일을 선택하면 MD5·SHA-1·SHA-256·SHA-512 해시를 한 번에 계산합니다.</div>
+
+          <div class="hash-result" id="hash-result" hidden>
+            <div class="phishing-block">
+              <h3>계산된 해시</h3>
+              <div class="hash-rows">
+                <div class="hash-row" id="hash-row-md5" data-algo="md5">
+                  <div class="hash-row-head">
+                    <span class="hash-algo">MD5</span>
+                    <span class="hash-note">검증용 · 보안 용도 금지</span>
+                    <button class="icon-btn" type="button" data-copy-target="hash-out-md5" aria-label="MD5 해시 복사" title="복사">📋</button>
+                  </div>
+                  <pre class="io-output hash-out" id="hash-out-md5"></pre>
+                </div>
+                <div class="hash-row" id="hash-row-sha1" data-algo="sha1">
+                  <div class="hash-row-head">
+                    <span class="hash-algo">SHA-1</span>
+                    <span class="hash-note">레거시 · 보안 용도 금지</span>
+                    <button class="icon-btn" type="button" data-copy-target="hash-out-sha1" aria-label="SHA-1 해시 복사" title="복사">📋</button>
+                  </div>
+                  <pre class="io-output hash-out" id="hash-out-sha1"></pre>
+                </div>
+                <div class="hash-row" id="hash-row-sha256" data-algo="sha256">
+                  <div class="hash-row-head">
+                    <span class="hash-algo">SHA-256</span>
+                    <span class="hash-note">권장 · 무결성 검증 기본</span>
+                    <button class="icon-btn" type="button" data-copy-target="hash-out-sha256" aria-label="SHA-256 해시 복사" title="복사">📋</button>
+                  </div>
+                  <pre class="io-output hash-out" id="hash-out-sha256"></pre>
+                </div>
+                <div class="hash-row" id="hash-row-sha512" data-algo="sha512">
+                  <div class="hash-row-head">
+                    <span class="hash-algo">SHA-512</span>
+                    <span class="hash-note">권장 · 더 긴 출력</span>
+                    <button class="icon-btn" type="button" data-copy-target="hash-out-sha512" aria-label="SHA-512 해시 복사" title="복사">📋</button>
+                  </div>
+                  <pre class="io-output hash-out" id="hash-out-sha512"></pre>
+                </div>
+              </div>
+            </div>
+
+            <div class="phishing-block">
+              <h3>무결성 비교</h3>
+              <div class="field">
+                <label for="hash-expected">기대 해시값 (MD5·SHA-1·SHA-256·SHA-512 중 아무거나)</label>
+                <textarea id="hash-expected" class="mono-input" rows="3" placeholder="게시된 해시값을 그대로 붙여넣으세요. 대소문자·공백·SHA256: 접두어는 무시합니다." autocomplete="off" spellcheck="false" aria-describedby="hash-expected-help"></textarea>
+                <span class="help" id="hash-expected-help">길이 32=MD5, 40=SHA-1, 64=SHA-256, 128=SHA-512로 자동 판별합니다.</span>
+              </div>
+              <div class="hash-verdict" id="hash-verdict" data-state="empty" aria-live="polite">
+                <div class="hash-verdict-head">
+                  <strong class="hash-verdict-title" id="hash-verdict-title">— 기대 해시값 없음</strong>
+                  <span class="phishing-small" id="hash-verdict-algo"></span>
+                </div>
+                <p class="phishing-small" id="hash-verdict-detail"></p>
+                <div class="hash-verdict-compare" id="hash-verdict-compare" hidden>
+                  <div class="hash-compare-row"><span class="hash-compare-k">기대값</span><pre class="hash-compare-v" id="hash-verdict-expected"></pre></div>
+                  <div class="hash-compare-row"><span class="hash-compare-k">계산값</span><pre class="hash-compare-v" id="hash-verdict-actual"></pre></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Google AdSense Slot: 결과·비교 아래 (반응형 디스플레이, 결과와 24px+ 간격) -->
+      <div class="ad-slot" data-ad-slot="hash-after-result" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="section" id="guide" aria-labelledby="guide-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="guide-title">해시·무결성 검증 방법과 기준</h2>
+        <p>SHA는 Web Crypto, MD5는 순수 JS · 기준일 2027-01-03</p>
+      </div>
+      <article class="prose">
+        <h2>해시와 무결성 검증이란</h2>
+        <p>해시(다이제스트)는 파일이나 문자열의 모든 바이트를 정해진 알고리즘에 넣어 만든 <strong>고정 길이 지문</strong>입니다. 내용이 한 글자만 달라도 결과가 완전히 달라지므로, 배포 페이지에 공개된 해시값과 내가 받은 파일의 해시를 비교해 <strong>다운로드가 변조·손상되지 않았는지</strong> 확인할 수 있습니다. 이 도구는 텍스트나 파일을 브라우저 안에서만 읽어 SHA-256·SHA-512·SHA-1(Web Crypto API)과 MD5(순수 JS 구현)를 한 번에 계산하고, 기대 해시값과 비교합니다.</p>
+        <ul>
+          <li><strong>텍스트 탭:</strong> 입력한 문자열을 UTF-8 바이트로 바꿔 해시합니다. 줄바꿈·공백·한글 인코딩도 값에 포함됩니다.</li>
+          <li><strong>파일 탭:</strong> 파일을 끌어다 놓거나 선택하면 브라우저 메모리에서 바이트를 읽어 해시합니다. 파일은 어디에도 업로드되지 않습니다.</li>
+          <li><strong>무결성 비교:</strong> 기대 해시값을 붙여넣으면 길이로 알고리즘을 판별해(auto) 해당 알고리즘의 계산값과 대소문자·공백·접두어를 무시하고 비교합니다.</li>
+        </ul>
+
+        <h2>알고리즘 선택 가이드</h2>
+        <div class="table-wrap">
+          <table class="data">
+            <thead>
+              <tr><th>알고리즘</th><th>출력 길이(16진수)</th><th>용도</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>MD5</strong></td><td>32자</td><td>오래된 배포 페이지의 기존 검증값 확인용. 충돌 공격이 쉬워 보안·서명 용도로는 사용 금지.</td></tr>
+              <tr><td><strong>SHA-1</strong></td><td>40자</td><td>레거시 호환용(Git, 오래된 체크섬). 보안 용도로는 사용 금지.</td></tr>
+              <tr><td><strong>SHA-256</strong></td><td>64자</td><td>무결성 검증 기본 권장. 대부분의 배포·업데이트가 SHA-256 값을 공개합니다.</td></tr>
+              <tr><td><strong>SHA-512</strong></td><td>128자</td><td>더 긴 출력이 필요한 경우(서명·보관 등)에 사용합니다. 무결성 검증에는 SHA-256으로 충분합니다.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>MD5는 RFC 1321로 표준화된 알고리즘이고, SHA 계열은 NIST FIPS 180-4에 정의되어 있습니다. 이 사이트의 MD5는 외부 라이브러리 없이 순수 JavaScript로 구현했으며, 표준 시험 벡터로 값을 검증합니다.</p>
+
+        <h2>텍스트·파일 해시에서 자주 하는 실수</h2>
+        <ul>
+          <li><strong>줄바꿈·끝 공백:</strong> 웹에서 텍스트를 복사하면 운영체제에 따라 줄바꿈이 CRLF(\r\n) 또는 LF(\n)로 바뀌어 해시가 달라집니다. 같은 파일을 텍스트로 열어 해시하지 말고, 파일 탭에서 원본 파일을 그대로 선택하세요.</li>
+          <li><strong>BOM·인코딩:</strong> 저장할 때 UTF-8 BOM이 붙으면 해시가 달라집니다. 이 도구의 텍스트 해시는 BOM 없는 UTF-8 바이트 기준입니다.</li>
+          <li><strong>압축·재다운로드:</strong> 브라우저가 파일을 자동 압축 해제하거나 일부만 받으면 해시가 달라집니다. 용량과 수정 시간도 함께 확인하세요.</li>
+          <li><strong>대소문자:</strong> 공개 페이지가 대문자로 적어 두어도 값은 같습니다. 비교할 때 대소문자·공백·<code>SHA256:</code> 같은 접두어는 무시합니다.</li>
+        </ul>
+
+        <h2>무결성 비교 사용법</h2>
+        <ol>
+          <li>텍스트를 입력하거나 파일을 선택해 계산된 해시 4종을 확인합니다.</li>
+          <li>배포 페이지·이메일·릴리스 노트에 공개된 기대 해시값을 그대로 붙여넣습니다.</li>
+          <li>길이로 알고리즘이 자동 판별되고, <strong>✅ 일치</strong> 또는 <strong>❌ 불일치</strong> 판정과 기대값·계산값 대조가 표시됩니다.</li>
+          <li>불일치라면 다시 다운로드해 보고 그래도 다르면 그 파일을 실행하지 말고 공식 배포처에 문의하세요.</li>
+        </ol>
+
+        <h2>실무 활용 예</h2>
+        <p>무결성 검증은 소프트웨어 배포, 문서 보관, 사고 대응 기록처럼 <strong>나중에 내용이 바뀌지 않았음을 증명</strong>해야 하는 모든 곳에 쓰입니다. 예를 들어 공식 배포 페이지에서 설치 파일과 SHA-256 값을 함께 받아 이 도구의 파일 탭에 올리고 값을 붙여넣으면, 전송 중 손상이나 다른 파일로 바뀌었는지를 즉시 확인할 수 있습니다. 서버 설정 파일이나 스크립트를 배포한 뒤 기준 해시를 기록해 두면, 이후 점검 때 같은 해시가 나오는지로 무단 수정 여부를 빠르게 가려낼 수 있습니다. 사고 대응 중 수집한 증적 파일의 해시를 계산해 기록해 두면 원본과 사본이 같은지 대조할 때도 유용합니다. 다만 해시는 파일의 내용 지문일 뿐 악성 여부를 판정하지 않으므로, 출처가 수상한 파일은 해시가 일치해도 실행하지 마세요.</p>
+
+        <h2>한계와 주의</h2>
+        <p>해시 일치는 <strong>내가 받은 파일이 배포자가 공개한 값과 같은 바이트</strong>라는 뜻일 뿐, 그 파일이 악성코드가 없다는 뜻은 아닙니다. 공식 사이트인지 주소를 직접 확인하고, 해시가 일치해도 출처가 수상하면 실행하지 마세요. 파일은 100MB까지 지원하며(브라우저 메모리 사용량 때문에 제한), Web Crypto를 쓸 수 없는 환경에서는 MD5만 계산됩니다. 모든 계산은 기기 안에서 이루어지고 파일·텍스트는 전송·저장되지 않습니다.</p>
+        <ul>
+          <li><a href="https://csrc.nist.gov/pubs/fips/180-4/upd1/final" target="_blank" rel="noopener noreferrer">NIST FIPS 180-4 — Secure Hash Standard (SHA-1/SHA-256/SHA-512)</a></li>
+          <li><a href="https://datatracker.ietf.org/doc/html/rfc1321" target="_blank" rel="noopener noreferrer">RFC 1321 — The MD5 Message-Digest Algorithm</a></li>
+          <li><a href="https://developer.mozilla.org/ko/docs/Web/API/SubtleCrypto/digest" target="_blank" rel="noopener noreferrer">MDN — SubtleCrypto.digest()</a></li>
+        </ul>
+        <p><a href="./index.html">도구로 돌아가기</a> · <a href="./email-header.html">이메일 헤더 분석기</a> · <a href="./regex.html">정규식 테스터·치환기</a> · <a href="./phishing-check.html">피싱 문자·의심 링크 즉시 진단기</a> · <a href="./about.html">사이트 소개 및 설계 원칙</a></p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section-tight" aria-labelledby="faq-title">
+    <div class="wrap">
+      <h2 id="faq-title">자주 묻는 질문</h2>
+      <div class="faq">
+        <details>
+          <summary>파일이 서버로 업로드되나요?</summary>
+          <div><p>아니요. 선택하거나 끌어다 놓은 파일은 브라우저 메모리에서만 읽어 Web Crypto와 순수 JS로 해시를 계산하며, 파일 내용이 어떤 서버로도 전송·저장되지 않습니다. 외부 요청은 페이지 광고(Google AdSense) 스크립트뿐입니다.</p></div>
+        </details>
+        <details>
+          <summary>MD5도 계산해 주는데 써도 되나요?</summary>
+          <div><p>MD5는 빠르고 널리 쓰이지만 충돌 공격이 쉽게 가능해 비밀번호·전자서명 같은 보안 용도로는 쓰면 안 됩니다. 다만 오래된 배포 페이지가 MD5만 공개한 경우처럼 기존 파일의 무결성(다운로드가 깨지지 않았는지) 확인용으로는 쓸 수 있습니다. 새로 검증 값을 만들 때는 SHA-256을 권장합니다.</p></div>
+        </details>
+        <details>
+          <summary>기대 해시값은 어떻게 붙여넣어야 하나요?</summary>
+          <div><p>대소문자, 공백, 줄바꿈, 콜론(-)과 'SHA256:' 같은 접두어를 무시하고 비교합니다. 붙여넣은 값의 길이가 32자면 MD5, 40자면 SHA-1, 64자면 SHA-256, 128자면 SHA-512로 알고리즘을 자동 판별합니다.</p></div>
+        </details>
+        <details>
+          <summary>같은 텍스트인데 해시가 다르게 나와요.</summary>
+          <div><p>해시는 바이트 단위로 계산하므로 줄바꿈(CRLF/LF), 끝의 공백·개행, BOM, 한글 인코딩(UTF-8)이 다르면 결과가 달라집니다. 텍스트가 아니라 파일이면 압축 여부나 파일 내용도 확인하세요. 텍스트 해시는 UTF-8 바이트 기준입니다.</p></div>
+        </details>
+        <details>
+          <summary>얼마나 큰 파일까지 해시할 수 있나요?</summary>
+          <div><p>파일은 100MB까지 지원합니다. Web Crypto가 파일 전체 바이트를 한 번에 메모리에 올려 계산하기 때문입니다. 100MB를 넘는 파일은 운영체제 명령줄 도구(예: certutil, shasum)를 사용하세요.</p></div>
+        </details>
+      </div>
+      <div class="related mt-16">
+        <a href="./index.html">네트워크·보안 도구 메인</a>
+        <a href="./email-header.html">이메일 헤더 분석기</a>
+        <a href="./regex.html">정규식 테스터·치환기</a>
+        <a href="./phishing-check.html">피싱 문자·의심 링크 즉시 진단기</a>
+        <a href="./guide-ports.html">포트·방화벽 실전 가이드</a>
+        <a href="./privacy.html">개인정보 처리방침</a>
+        <a href="./terms.html">이용약관 및 면책 고지</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <!-- Google AdSense Slot: 본문 하단 (반응형 디스플레이) -->
+    <div class="ad-slot" data-ad-slot="hash-bottom" aria-hidden="true"></div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="./index.html">
+          <span class="brand-mark" aria-hidden="true">m</span>
+          <span class="brand-text">모두닷<small>네트워크·보안 도구</small></span>
+        </a>
+        <p class="small" style="margin-top:12px;color:#a9c1dd;">관제·인프라 현장에서 자주 쓰는 계산·조회·변환·검증 도구 9종을 브라우저 안에서만 동작하도록 모은 무료 도구 모음입니다.</p>
+      </div>
+      <div>
+        <h3>도구</h3>
+        <ul>
+          <li><a href="./phishing-check.html">피싱 문자·링크 진단</a></li>
+          <li><a href="./email-header.html">이메일 헤더 분석기</a></li>
+          <li><a href="./regex.html">정규식 테스터·치환기</a></li>
+          <li><a href="./hash.html">파일·텍스트 해시 비교</a></li>
+          <li><a href="./index.html#cidr">CIDR / 서브넷 계산기</a></li>
+          <li><a href="./index.html#ports">포트·방화벽 조회</a></li>
+          <li><a href="./index.html#ioc">관제·로그 IOC 추출</a></li>
+          <li><a href="./index.html#codec">인코딩·JWT·해시</a></li>
+          <li><a href="./index.html#password">비밀번호 생성기</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>안내</h3>
+        <ul>
+          <li><a href="./guide-ports.html">포트·방화벽 실전 가이드</a></li>
+          <li><a href="./about.html">사이트 소개</a></li>
+          <li><a href="./privacy.html">개인정보 처리방침</a></li>
+          <li><a href="./terms.html">이용약관</a></li>
+          <li><a href="./about.html#contact">문의하기</a></li>
+          <li><a href="mailto:contact@modudot.com">contact@modudot.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span class="js-year">2027</span> 모두닷 · 네트워크·보안 도구. 진단 결과는 참고용입니다.</span>
+      <span>최종 검토일 2027-01-03 · 100% 클라이언트 사이드</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="./app.js?v=20"></script>
+<script src="./hash-tool.js?v=20"></script>
+<script src="./pwa.js?v=20" defer></script>
+</body>
+</html>

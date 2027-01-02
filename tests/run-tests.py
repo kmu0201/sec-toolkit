@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Node.js 없이 QuickJS로 app.js·phishing.js 코어와 단위 테스트를 실행하는 검증 스크립트."""
+"""Node.js 없이 QuickJS로 app.js·phishing.js·신규 3종 코어와 단위 테스트를 실행하는 검증 스크립트."""
 import json
 import pathlib
 import re
@@ -14,8 +14,18 @@ PHISHING = ROOT / "phishing.js"
 TESTS = ROOT / "tests" / "core-tests.js"
 PHISHING_TESTS = ROOT / "tests" / "phishing-tests.js"
 
+EMAIL = ROOT / "email-header.js"
+EMAIL_TESTS = ROOT / "tests" / "email-header-tests.js"
+REGEX_CORE = ROOT / "regex-core.js"
+REGEX_WORKER = ROOT / "regex-worker.js"
+REGEX_TOOL = ROOT / "regex-tool.js"
+REGEX_TESTS = ROOT / "tests" / "regex-tool-tests.js"
+HASH = ROOT / "hash-tool.js"
+HASH_TESTS = ROOT / "tests" / "hash-tool-tests.js"
+
 # 1) 구문 검증 (esprima 파싱)
-for path in (APP, PHISHING, TESTS, PHISHING_TESTS):
+for path in (APP, PHISHING, TESTS, PHISHING_TESTS, EMAIL, EMAIL_TESTS, REGEX_CORE, REGEX_WORKER, REGEX_TOOL,
+             REGEX_TESTS, HASH, HASH_TESTS):
     source = path.read_text(encoding="utf-8")
     try:
         esprima.parseScript(source, {"tolerant": False})
@@ -65,4 +75,44 @@ if re.findall(r"https?://[a-zA-Z0-9./_-]+", ph_source):
     network_ok = False
 print("phishing.js 외부 전송·링크 이동 0:", "OK" if network_ok else "FAIL")
 
-sys.exit(1 if (result["failed"] or ph_result["failed"] or not core_check or not ph_core_check or not network_ok) else 0)
+
+def run_core(js_path, tests_path, runner, core_name):
+    c = quickjs.Context()
+    c.eval(js_path.read_text(encoding="utf-8"))
+    c.eval(tests_path.read_text(encoding="utf-8"))
+    out = json.loads(c.eval(f"JSON.stringify({runner}({core_name}))"))
+    print(f"단위 테스트({js_path.name}): 통과 {out['passed']}건 / 전체 {out['total']}건 (실패 {out['failed']}건)")
+    for failure in out["failures"]:
+        print("  ✗", failure)
+    exposed = bool(c.eval(f"typeof {core_name} === 'object' && {core_name} !== null"))
+    print(f"코어 노출 확인({js_path.name}):", "OK" if exposed else "FAIL")
+    return out, exposed
+
+
+email_result, email_ok = run_core(EMAIL, EMAIL_TESTS, "__runEmailHeaderTests", "EmailHeaderCore")
+regex_result, regex_ok = run_core(REGEX_CORE, REGEX_TESTS, "__runRegexToolTests", "RegexToolCore")
+hash_result, hash_ok = run_core(HASH, HASH_TESTS, "__runHashToolTests", "HashCore")
+
+# 6) 신규 JS: 외부 전송·링크 이동 호출이 없는지 정적 확인 (regex-worker의 로컬 importScripts만 허용)
+new_bad_patterns = [r"\bfetch\s*\(", r"\bXMLHttpRequest\b", r"sendBeacon", r"\bWebSocket\b", r"\bEventSource\b",
+                    r"\.submit\s*\(", r"window\.open\s*\(", r"location\.href\s*=", r"location\.assign",
+                    r"location\.replace"]
+new_ok = True
+for name in ("email-header.js", "regex-core.js", "regex-worker.js", "regex-tool.js", "hash-tool.js"):
+    src = (ROOT / name).read_text(encoding="utf-8")
+    for pat in new_bad_patterns:
+        if re.search(pat, src):
+            print(f"  ✗ {name} 금지 패턴:", pat)
+            new_ok = False
+    if re.findall(r"https?://[a-zA-Z0-9./_-]+", src):
+        print(f"  ✗ {name} 외부 URL 문자열 존재")
+        new_ok = False
+    if name != "regex-worker.js" and "importScripts" in src:
+        print(f"  ✗ {name} importScripts 사용")
+        new_ok = False
+print("신규 JS 외부 전송·링크 이동 0:", "OK" if new_ok else "FAIL")
+
+all_ok = (result["failed"] == 0 and ph_result["failed"] == 0 and core_check and ph_core_check and network_ok
+          and email_result["failed"] == 0 and regex_result["failed"] == 0 and hash_result["failed"] == 0
+          and email_ok and regex_ok and hash_ok and new_ok)
+sys.exit(0 if all_ok else 1)

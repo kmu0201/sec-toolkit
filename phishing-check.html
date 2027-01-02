@@ -23,7 +23,7 @@
 <meta name="twitter:description" content="의심 문자·링크를 붙여넣으면 사칭 도메인·단축 URL·유사 도메인·긴급 압박 문구를 브라우저 안에서 진단합니다. 서버 전송 없음.">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-<link rel="stylesheet" href="./style.css?v=19">
+<link rel="stylesheet" href="./style.css?v=20">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3354868182171200" crossorigin="anonymous"></script>
 <meta name="google-adsense-account" content="ca-pub-3354868182171200">
 <script>
@@ -160,6 +160,9 @@
           <a href="./index.html#codec">인코딩·JWT·해시</a>
           <a href="./index.html#password">비밀번호 생성기</a>
           <a href="./phishing-check.html">피싱 문자·링크 진단</a>
+          <a href="./email-header.html">이메일 헤더 분석기</a>
+          <a href="./regex.html">정규식 테스터·치환기</a>
+          <a href="./hash.html">파일·텍스트 해시 비교</a>
           <a href="https://modudot.com/about">사이트 소개</a>
           <p class="nav-more-title">안내</p>
           <a href="./guide-ports.html">네트워크 포트 가이드</a>
@@ -328,7 +331,7 @@
 
         <h2>한계와 면책</h2>
         <p>이 도구는 정적 패턴 기반 참고 판정으로, 법적·보안적 단정이 아닙니다. 정상 메시지도 주의로 표시될 수 있고(오탐), 정교한 신종 수법은 탐지하지 못할 수 있습니다(미탐). 링크를 실제로 접속해 내용을 확인하지 않으며, 입력한 문구·URL은 서버로 전송하거나 저장하지 않습니다. 최종 판단은 공식 기관·은행·수사기관의 안내를 따르세요.</p>
-        <p><a href="./index.html">도구로 돌아가기</a> · <a href="./index.html#ioc">관제·로그 IOC 추출</a> · <a href="./guide-ports.html">네트워크 포트 가이드</a> · <a href="./about.html">사이트 소개 및 설계 원칙</a></p>
+        <p><a href="./index.html">도구로 돌아가기</a> · <a href="./email-header.html">이메일 헤더 분석기(SPF·DKIM·DMARC 판정)</a> · <a href="./regex.html">정규식 테스터·치환기</a> · <a href="./hash.html">파일·텍스트 해시 비교</a> · <a href="./index.html#ioc">관제·로그 IOC 추출</a> · <a href="./guide-ports.html">네트워크 포트 가이드</a> · <a href="./about.html">사이트 소개 및 설계 원칙</a></p>
       </article>
     </div>
   </section>
@@ -356,6 +359,9 @@
       </div>
       <div class="related mt-16">
         <a href="./index.html">네트워크·보안 도구 메인</a>
+        <a href="./email-header.html">이메일 헤더 분석기</a>
+        <a href="./regex.html">정규식 테스터·치환기</a>
+        <a href="./hash.html">파일·텍스트 해시 비교</a>
         <a href="./index.html#ioc">관제·로그 IOC 추출기</a>
         <a href="./guide-ports.html">포트·방화벽 실전 가이드</a>
         <a href="./about.html">사이트 소개 및 활용 안내</a>
@@ -379,12 +385,15 @@
           <span class="brand-mark" aria-hidden="true">m</span>
           <span class="brand-text">모두닷<small>네트워크·보안 도구</small></span>
         </a>
-        <p class="small" style="margin-top:12px;color:#a9c1dd;">관제·인프라 현장에서 자주 쓰는 계산·조회·변환 도구 6종을 브라우저 안에서만 동작하도록 모은 무료 도구 모음입니다.</p>
+        <p class="small" style="margin-top:12px;color:#a9c1dd;">관제·인프라 현장에서 자주 쓰는 계산·조회·변환·검증 도구 9종을 브라우저 안에서만 동작하도록 모은 무료 도구 모음입니다.</p>
       </div>
       <div>
         <h3>도구</h3>
         <ul>
           <li><a href="./phishing-check.html">피싱 문자·링크 진단</a></li>
+          <li><a href="./email-header.html">이메일 헤더 분석기</a></li>
+          <li><a href="./regex.html">정규식 테스터·치환기</a></li>
+          <li><a href="./hash.html">파일·텍스트 해시 비교</a></li>
           <li><a href="./index.html#cidr">CIDR / 서브넷 계산기</a></li>
           <li><a href="./index.html#ports">포트·방화벽 조회</a></li>
           <li><a href="./index.html#ioc">관제·로그 IOC 추출</a></li>
@@ -406,14 +415,14 @@
     </div>
     <div class="footer-bottom">
       <span>© <span class="js-year">2027</span> 모두닷 · 네트워크·보안 도구. 진단 결과는 참고용입니다.</span>
-      <span>최종 검토일 2027-01-02 · 100% 클라이언트 사이드</span>
+      <span>최종 검토일 2027-01-03 · 100% 클라이언트 사이드</span>
     </div>
   </div>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="./app.js?v=19"></script>
-<script src="./phishing.js?v=19"></script>
-<script src="./pwa.js?v=19" defer></script>
+<script src="./app.js?v=20"></script>
+<script src="./phishing.js?v=20"></script>
+<script src="./pwa.js?v=20" defer></script>
 </body>
 </html>

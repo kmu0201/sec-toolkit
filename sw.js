@@ -10,7 +10,7 @@
  *  - 다른 도메인(AdSense 등) 요청은 가로채지 않고 그대로 네트워크로 보냅니다.
  *  - 캐시 이름에 버전을 붙여, 새 워커가 설치되면 옛 캐시는 지웁니다.
  */
-const VERSION = 'v19';
+const VERSION = 'v20';
 const CACHE = 'modudot-networktool-' + VERSION;
 
 const CORE = [
@@ -21,10 +21,18 @@ const CORE = [
   './terms.html',
   './guide-ports.html',
   './phishing-check.html',
-  './style.css?v=19',
-  './app.js?v=19',
-  './phishing.js?v=19',
-  './pwa.js?v=19',
+  './email-header.html',
+  './regex.html',
+  './hash.html',
+  './style.css?v=20',
+  './app.js?v=20',
+  './phishing.js?v=20',
+  './email-header.js?v=20',
+  './regex-core.js?v=20',
+  './regex-worker.js?v=20',
+  './regex-tool.js?v=20',
+  './hash-tool.js?v=20',
+  './pwa.js?v=20',
   './favicon.svg',
   './icon-192.png',
   './icon-512.png',
@@ -155,7 +163,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  if (['script', 'style', 'image', 'font', 'manifest'].includes(request.destination)) {
+  if (['script', 'style', 'worker', 'image', 'font', 'manifest'].includes(request.destination)) {
     event.respondWith(handleAsset(request));
   }
 });

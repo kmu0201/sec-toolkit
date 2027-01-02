@@ -12,10 +12,12 @@ from urllib.parse import unquote, urlparse
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 BASE = "https://networktool.modudot.com/"
-PAGES = ["index.html", "about.html", "privacy.html", "terms.html", "guide-ports.html", "phishing-check.html", "404.html"]
+PAGES = ["index.html", "about.html", "privacy.html", "terms.html", "guide-ports.html", "phishing-check.html",
+         "email-header.html", "regex.html", "hash.html", "404.html"]
 ADSENSE_TAG = ('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'
                '?client=ca-pub-3354868182171200" crossorigin="anonymous"></script>')
-ADSENSE_PAGES = ["index.html", "about.html", "privacy.html", "terms.html", "guide-ports.html", "phishing-check.html"]
+ADSENSE_PAGES = ["index.html", "about.html", "privacy.html", "terms.html", "guide-ports.html", "phishing-check.html",
+                 "email-header.html", "regex.html", "hash.html"]
 CONTACT_PAGES = PAGES
 TOOL_HASHES = {"cidr", "ports", "ioc", "codec", "password"}
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta",
@@ -371,7 +373,8 @@ else:
         ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
         locs = [el.text for el in tree.findall(".//s:loc", ns)]
         expected = {BASE, BASE + "about.html", BASE + "privacy.html", BASE + "terms.html",
-                    BASE + "guide-ports.html", BASE + "phishing-check.html"}
+                    BASE + "guide-ports.html", BASE + "phishing-check.html",
+                    BASE + "email-header.html", BASE + "regex.html", BASE + "hash.html"}
         if set(locs) != expected:
             errors.append(f"sitemap.xml: URL 집합 불일치 {sorted(set(locs) ^ expected)}")
         for loc in locs:
@@ -382,8 +385,8 @@ else:
         if not lastmods:
             errors.append("sitemap.xml: lastmod 누락")
         for lm in lastmods:
-            if (lm.text or "").strip() != "2027-01-02":
-                errors.append(f"sitemap.xml: lastmod 2027-01-02 아님 ({lm.text})")
+            if (lm.text or "").strip() != "2027-01-03":
+                errors.append(f"sitemap.xml: lastmod 2027-01-03 아님 ({lm.text})")
         sm_raw = sitemap_path.read_text(encoding="utf-8")
         if "[BASE_URL]" in sm_raw or "example.com" in sm_raw:
             errors.append("sitemap.xml: 템플릿 잔재 남음")
@@ -403,14 +406,15 @@ if "pub-" not in ads:
     warnings.append("ads.txt: 게시자 ID 안내 주석만 있음(애드센스 승인 후 교체 필요)")
 
 # 12) 오프라인 캐시 + 헤더 설치 버튼(v14) · 개별 manifest 없음
-pwa_pages = ['index.html', 'about.html', 'privacy.html', 'terms.html', 'guide-ports.html', 'phishing-check.html']
+pwa_pages = ['index.html', 'about.html', 'privacy.html', 'terms.html', 'guide-ports.html', 'phishing-check.html',
+             'email-header.html', 'regex.html', 'hash.html']
 if (ROOT / "manifest.json").exists():
     errors.append("PWA: 개별 manifest.json 이 아직 존재함")
 if not all((ROOT / f).is_file() for f in ["icon-192.png", "icon-512.png", "icon-maskable-192.png", "icon-maskable-512.png", "apple-touch-icon.png"]):
     errors.append("PWA: 아이콘 파일 누락")
 sw_js = (ROOT / "sw.js").read_text(encoding="utf-8") if (ROOT / "sw.js").is_file() else ""
-if "const VERSION = 'v19';" not in sw_js:
-    errors.append("PWA sw.js: VERSION v19 아님")
+if "const VERSION = 'v20';" not in sw_js:
+    errors.append("PWA sw.js: VERSION v20 아님")
 pwa_core = re.findall(r"'\./[^']*'", sw_js.split("const CORE = [")[1].split("];")[0]) if "const CORE = [" in sw_js else []
 if not (len(pwa_core) >= 10 and all(c == "'./'" or (ROOT / c.strip("'").split("?")[0].lstrip("./")).exists() for c in pwa_core)):
     errors.append(f"PWA sw.js: 프리캐시 CORE {len(pwa_core)}개 중 없는 로컬 파일 존재")
@@ -418,8 +422,14 @@ if "'./guide-ports.html'" not in pwa_core:
     errors.append("PWA sw.js: 프리캐시 CORE에 guide-ports.html 누락")
 if "'./phishing-check.html'" not in pwa_core:
     errors.append("PWA sw.js: 프리캐시 CORE에 phishing-check.html 누락")
-if "'./style.css?v=19'" not in pwa_core or "'./app.js?v=19'" not in pwa_core or "'./pwa.js?v=19'" not in pwa_core or "'./phishing.js?v=19'" not in pwa_core:
-    errors.append("PWA sw.js: CORE CSS·JS ?v=19 버전 불일치")
+for need_core in ("'./email-header.html'", "'./regex.html'", "'./hash.html'",
+                  "'./email-header.js?v=20'", "'./regex-core.js?v=20'", "'./regex-worker.js?v=20'",
+                  "'./regex-tool.js?v=20'", "'./hash-tool.js?v=20'"):
+    if need_core not in pwa_core:
+        errors.append(f"PWA sw.js: 프리캐시 CORE에 {need_core} 누락")
+if ("'./style.css?v=20'" not in pwa_core or "'./app.js?v=20'" not in pwa_core or
+        "'./pwa.js?v=20'" not in pwa_core or "'./phishing.js?v=20'" not in pwa_core):
+    errors.append("PWA sw.js: CORE CSS·JS ?v=20 버전 불일치")
 if "request.destination === 'style'" not in sw_js or "request.destination === 'script'" not in sw_js or "isCode" not in sw_js:
     errors.append("PWA sw.js: CSS·JS network-first 누락")
 if "./manifest.json" in sw_js or "manifest.json" in sw_js.split("const CORE = [")[1].split("];")[0]:
@@ -443,9 +453,9 @@ for pname in pwa_pages + ['404.html']:
         errors.append(f"PWA {pname}: 헤더 설치 링크(https://modudot.com/install) 1개 누락 또는 옛 숨김 버튼 잔존")
     if pname != '404.html':
         if not ('<link rel="apple-touch-icon" href="./apple-touch-icon.png">' in body
-                and '<script src="./pwa.js?v=19" defer></script>' in body):
-            errors.append(f"PWA {pname}: apple 아이콘·pwa.js?v=19 연결 누락")
-print(f"PWA 검사: 헤더 설치 링크(/install) · sw.js v19 오프라인 캐시 · 페이지 {len(pwa_pages)}개")
+                and '<script src="./pwa.js?v=20" defer></script>' in body):
+            errors.append(f"PWA {pname}: apple 아이콘·pwa.js?v=20 연결 누락")
+print(f"PWA 검사: 헤더 설치 링크(/install) · sw.js v20 오프라인 캐시 · 페이지 {len(pwa_pages)}개")
 
 # 통일 헤더: 모두닷 홈과 같은 유리 네이비 1줄 (기존 2단 헤더·초록 버튼 제거)
 css = (ROOT / "style.css").read_text(encoding="utf-8")
@@ -545,7 +555,7 @@ for label in ("CIDR", "포트·방화벽", "IOC 추출", "인코딩·JWT", "비�
         errors.append(f"index.html: 모바일 탭 짧은 라벨 '{label}' 누락")
 print("보조 글씨 13px 이상 · 모바일 탭 짧은 라벨 확인")
 # 광고 슬롯 사전 예약 · 최종 검토일 통일 · 피싱 진단기 검사
-CONTENT_PAGES = ["index.html", "guide-ports.html", "phishing-check.html"]
+CONTENT_PAGES = ["index.html", "guide-ports.html", "phishing-check.html", "email-header.html", "regex.html", "hash.html"]
 POLICY_PAGES = ["about.html", "privacy.html", "terms.html", "404.html"]
 for name in CONTENT_PAGES:
     raw = (ROOT / name).read_text(encoding="utf-8")
@@ -559,8 +569,8 @@ for name in POLICY_PAGES:
             errors.append(f"{name}: 정책·오류 페이지에 광고 슬롯(.ad-slot)이 남음")
 for name in PAGES:
     raw = (ROOT / name).read_text(encoding="utf-8")
-    if "최종 검토일 2027-01-02" not in raw:
-        errors.append(f"{name}: 푸터 '최종 검토일 2027-01-02' 누락")
+    if "최종 검토일 2027-01-03" not in raw:
+        errors.append(f"{name}: 푸터 '최종 검토일 2027-01-03' 누락")
     if 'href="./phishing-check.html"' not in raw and name != "phishing-check.html":
         errors.append(f"{name}: 피싱 진단기 링크 누락")
 for need, label in [
@@ -642,6 +652,138 @@ else:
     ext_urls = set(re.findall(r"https?://[a-zA-Z0-9./_-]+", ph_js))
     if ext_urls:
         errors.append(f"phishing.js: 외부 URL 문자열 금지 대상: {sorted(ext_urls)}")
+
+# ---- 신규 3종 페이지(email-header.html / regex.html / hash.html) 검사 ----
+NEW_PAGES = ["email-header.html", "regex.html", "hash.html"]
+NEW_PAGE_REQUIRED = {
+    "email-header.html": ["eh-input", "eh-file", "eh-sample-normal", "eh-sample-bad", "eh-analyze", "eh-clear",
+                         "eh-result", "eh-level-text", "eh-auth-spf", "eh-auth-dkim", "eh-auth-dmarc", "eh-summary",
+                         "eh-timeline", "eh-timeline-meta", "eh-risks", "eh-copy", "eh-summary-text", "eh-headers",
+                         "eh-empty", "eh-error"],
+    "regex.html": ["regex-pattern", "regex-text", "regex-replacement", "regex-clear", "regex-error", "regex-empty",
+                  "regex-result", "regex-status", "regex-redos", "regex-highlight", "regex-groups",
+                  "regex-replace-out", "regex-replace-note"],
+    "hash.html": ["hash-text", "hash-panel-text", "hash-panel-file", "hash-tab-text", "hash-tab-file", "hash-file",
+                 "hash-drop", "hash-file-info", "hash-sample-match", "hash-sample-mismatch", "hash-clear",
+                 "hash-status", "hash-empty", "hash-result", "hash-out-md5", "hash-out-sha1", "hash-out-sha256",
+                 "hash-out-sha512", "hash-expected", "hash-verdict", "hash-verdict-title", "hash-verdict-detail",
+                 "hash-verdict-algo", "hash-verdict-compare", "hash-verdict-expected", "hash-verdict-actual"],
+}
+NEW_PAGE_KEYWORDS = {
+    "email-header.html": ["이메일 헤더", "SPF", "DKIM", "DMARC", "Received", "Reply-To", "Return-Path",
+                         "192.0.2.10", "판정 정보 없음", "RFC 7208", "RFC 6376", "RFC 7489"],
+    "regex.html": ["정규식", "플래그", "캡처 그룹", "치환", "ReDoS", "IPv4", "이메일", "URL", "날짜", "전화",
+                  "0.4초", "ECMA-262"],
+    "hash.html": ["SHA-256", "SHA-512", "SHA-1", "MD5", "무결성", "드래그", "기대 해시값", "FIPS 180-4", "RFC 1321"],
+}
+for name in NEW_PAGES:
+    if name not in pages:
+        continue
+    pg = pages[name]
+    raw = (ROOT / name).read_text(encoding="utf-8")
+    txt = html_lib.unescape("".join(pg.text) + raw)
+    types = []
+    faq = []
+    for block in pg.jsonld_blocks:
+        try:
+            data = json.loads(block)
+        except Exception as exc:  # noqa: BLE001
+            errors.append(f"{name}: JSON-LD 파싱 실패: {exc}")
+            continue
+        for node in data.get("@graph", [data]):
+            types.append(node.get("@type"))
+            if node.get("@type") == "FAQPage":
+                faq = node.get("mainEntity", [])
+    for need in ("WebApplication", "BreadcrumbList", "FAQPage"):
+        if need not in types:
+            errors.append(f"{name}: JSON-LD {need} 누락")
+    if not (4 <= len(faq) <= 5):
+        errors.append(f"{name}: FAQPage 4~5문항 기대, 실제 {len(faq)}")
+    for q in faq:
+        if q.get("name", "") not in txt:
+            errors.append(f"{name}: FAQPage 질문이 화면에 없음: {q.get('name')}")
+    faq_sec = re.search(r'<section class="section-tight" aria-labelledby="faq-title">.*?</section>', raw, re.S)
+    n_summary = len(re.findall(r"<summary>", faq_sec.group(0))) if faq_sec else 0
+    if n_summary != len(faq):
+        errors.append(f"{name}: 화면 FAQ {len(faq)}개 기대, 실제 {n_summary}")
+    if len(re.findall(r"<h1[ >]", raw)) != 1:
+        errors.append(f"{name}: h1 1개 기대")
+    if not (10 <= len(pg.metas.get("description", "")) <= 155):
+        errors.append(f"{name}: meta description 길이 부적절 ({len(pg.metas.get('description', ''))}자)")
+    if len(pg.title.strip()) > 70:
+        errors.append(f"{name}: title 너무 김 ({len(pg.title.strip())}자)")
+    if 'name="google-adsense-account" content="ca-pub-3354868182171200"' not in raw:
+        errors.append(f"{name}: google-adsense-account meta 누락")
+    for need_id in NEW_PAGE_REQUIRED[name]:
+        if need_id not in pg.id_set:
+            errors.append(f"{name}: 필수 id '{need_id}' 누락")
+    for kw in NEW_PAGE_KEYWORDS[name]:
+        if kw not in txt:
+            errors.append(f"{name}: 핵심 문구 '{kw}' 누락")
+    m_body = re.search(r'<article class="prose">(.*?)</article>', raw, re.S)
+    if not m_body:
+        errors.append(f"{name}: <article class=\"prose\"> 누락")
+    else:
+        body_txt = re.sub(r"<[^>]+>", " ", m_body.group(1))
+        body_txt = html_lib.unescape(re.sub(r"\s+", " ", body_txt))
+        body_nonspace = len(re.sub(r"\s", "", body_txt))
+        if body_nonspace < 1500:
+            errors.append(f"{name}: 평문 해설 공백 제외 {body_nonspace}자 (1,500자 이상 기대)")
+        else:
+            print(f"{name} 본문: 공백 제외 {body_nonspace}자 · FAQ {len(faq)}개")
+    # 기본 입력칸은 빈 값으로 둔다(placeholder + 예시 버튼만)
+    empty_ok = True
+    if name == "email-header.html":
+        empty_ok = re.search(r'<textarea id="eh-input"[^>]*></textarea>', raw) is not None
+    elif name == "regex.html":
+        pat_tag = re.search(r'<input type="text" id="regex-pattern"[^>]*>', raw)
+        rep_tag = re.search(r'<input type="text" id="regex-replacement"[^>]*>', raw)
+        empty_ok = (pat_tag is not None and "value=" not in pat_tag.group(0) and
+                    rep_tag is not None and "value=" not in rep_tag.group(0) and
+                    re.search(r'<textarea id="regex-text"[^>]*></textarea>', raw) is not None)
+    elif name == "hash.html":
+        empty_ok = (re.search(r'<textarea id="hash-text"[^>]*></textarea>', raw) is not None and
+                    re.search(r'<textarea id="hash-expected"[^>]*></textarea>', raw) is not None)
+    if not empty_ok:
+        errors.append(f"{name}: 기본 입력칸이 빈 값이 아님(미리 채워진 샘플 금지)")
+    if '?v=20' not in raw:
+        errors.append(f"{name}: ?v=20 캐시 버전 누락")
+
+# 모든 HTML에 옛 버전(?v=19) 잔재 없음
+for name in PAGES:
+    raw = (ROOT / name).read_text(encoding="utf-8")
+    if "?v=19" in raw:
+        errors.append(f"{name}: 옛 캐시 버전(?v=19) 잔재")
+# index·phishing-check에서 신규 3종 내부 링크
+for name in ("index.html", "phishing-check.html"):
+    raw = (ROOT / name).read_text(encoding="utf-8")
+    for target in ("email-header.html", "regex.html", "hash.html"):
+        if f'href="./{target}"' not in raw:
+            errors.append(f"{name}: 신규 도구 링크 누락 {target}")
+# 이메일 헤더 ↔ 피싱 진단기 상호 링크
+if "email-header.html" in pages:
+    if 'href="./phishing-check.html"' not in (ROOT / "email-header.html").read_text(encoding="utf-8"):
+        errors.append("email-header.html: phishing-check.html 상호 링크 누락")
+
+# 신규 JS: 외부 전송·링크 이동 호출 금지
+NEW_JS = ["email-header.js", "regex-core.js", "regex-worker.js", "regex-tool.js", "hash-tool.js"]
+for js_name in NEW_JS:
+    js_path = ROOT / js_name
+    if not js_path.exists():
+        errors.append(f"{js_name} 없음")
+        continue
+    js_src = js_path.read_text(encoding="utf-8")
+    for pat in [r"\bfetch\s*\(", r"\bXMLHttpRequest\b", r"sendBeacon", r"\bWebSocket\b", r"\bEventSource\b",
+                r"\.submit\s*\(", r"window\.open\s*\(", r"location\.href\s*=", r"location\.assign", r"location\.replace"]:
+        if re.search(pat, js_src):
+            errors.append(f"{js_name}: 외부 전송/링크 이동 호출 패턴 발견: {pat}")
+    ext_js_urls = set(re.findall(r"https?://[a-zA-Z0-9./_-]+", js_src))
+    if ext_js_urls:
+        errors.append(f"{js_name}: 외부 URL 문자열 금지 대상: {sorted(ext_js_urls)}")
+if (ROOT / "regex-worker.js").exists():
+    rw_src = (ROOT / "regex-worker.js").read_text(encoding="utf-8")
+    if 'importScripts("regex-core.js")' not in rw_src or rw_src.count("importScripts") != 1:
+        errors.append("regex-worker.js: 로컬 regex-core.js 1회 importScripts 외 호출 금지")
 
 stale_files = [f.name for f in list(ROOT.glob("*.html")) + list(ROOT.glob("*.css")) + list(ROOT.glob("*.js")) if re.search(r"[A-Za-z0-9._%+-]+@naver\.com", f.read_text(encoding="utf-8"))]
 if stale_files:
