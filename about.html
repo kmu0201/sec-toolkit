@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.google.com https://*.google.co.kr https://*.doubleclick.net https://*.googleadservices.com https://*.adtrafficquality.google https://*.gstatic.com https://static.cloudflareinsights.com https://fundingchoicesmessages.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://cloudflareinsights.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.google.com https://*.google.co.kr https://*.doubleclick.net https://*.googleadservices.com https://*.adtrafficquality.google https://*.gstatic.com; frame-src https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.adtrafficquality.google https://*.googleadservices.com https://*.gstatic.com; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self' blob:">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>사이트 소개 — 네트워크·보안 도구</title>
+<meta name="description" content="네트워크·보안 도구는 관제·인프라 담당자를 위한 무료 웹 도구 6종(CIDR 계산, 포트·방화벽 조회, IOC 추출, 인코딩·JWT·해시, 비밀번호 생성, 피싱 문자·링크 진단)을 제공합니다. 모든 처리는 브라우저 안에서만 이뤄집니다.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0b2545">
+<link rel="canonical" href="https://networktool.modudot.com/about.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="모두닷">
+<meta property="og:title" content="사이트 소개 — 네트워크·보안 도구">
+<meta property="og:description" content="관제·인프라 현장을 위해 만든 100% 클라이언트 사이드 보안 도구 6종의 소개와 설계 원칙.">
+<meta property="og:url" content="https://networktool.modudot.com/about.html">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="stylesheet" href="./style.css?v=18">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3354868182171200" crossorigin="anonymous"></script>
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem("sec-toolkit-theme");
+    var theme = saved === "dark" || saved === "light" ? saved
+      : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", theme);
+  } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+})();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="https://modudot.com/" aria-label="모두닷 홈">
+      <span class="brand-mark" aria-hidden="true">m</span>
+      <span class="brand-text">모두닷</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a class="pwa-install-btn" href="https://modudot.com/install" aria-label="모두닷 앱 설치 안내"><svg class="pwa-install-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg><span class="pwa-install-text">설치</span></a>
+      <details class="nav-tools">
+        <summary>전체 도구 <span class="nav-caret" aria-hidden="true">▾</span></summary>
+        <div class="nav-menu nav-menu-tools" id="modudot-menu-life">
+          <div class="modudot-menu-group" role="group" aria-labelledby="modudot-cat-life">
+            <span class="modudot-menu-title" id="modudot-cat-life">💰 생활·금융</span>
+            <a href="https://calculator.modudot.com/">생활·금융 계산기</a>
+            <a href="https://doccheck.modudot.com/">계약·서류 점검</a>
+            <a href="https://exchange.modudot.com/">오늘 환율</a>
+          </div>
+          <div class="modudot-menu-group" role="group" aria-labelledby="modudot-cat-doc">
+            <span class="modudot-menu-title" id="modudot-cat-doc">📁 문서·이미지</span>
+            <a href="https://imagetool.modudot.com/">이미지 편집기</a>
+            <a href="https://pdftool.modudot.com/">PDF 생성·편집기</a>
+            <a href="https://sheettool.modudot.com/">엑셀·CSV 변환기</a>
+          </div>
+          <div class="modudot-menu-group" role="group" aria-labelledby="modudot-cat-biz">
+            <span class="modudot-menu-title" id="modudot-cat-biz">💼 비즈니스</span>
+            <a href="https://qrtool.modudot.com/">QR 생성기</a>
+            <a href="https://seotool.modudot.com/">SEO·마케팅 도구</a>
+            <a href="https://networktool.modudot.com/" aria-current="page">네트워크·보안 도구</a>
+          </div>
+        </div>
+      </details>
+      <a class="nav-link" href="./guide-ports.html">가이드</a>
+      <a class="nav-link" href="https://modudot.com/about">소개</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="다크 모드로 전환" title="테마 전환"><svg class="ico-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8.2 8.2 0 1 0 10.5 10.5z"/></svg><svg class="ico-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg></button>
+      <details class="nav-more">
+        <summary>메뉴 <span class="nav-caret" aria-hidden="true">▾</span></summary>
+        <div class="nav-more-menu" id="site-menu">
+          <p class="nav-more-title">도구</p>
+          <a href="./index.html#cidr">서브넷 계산기 (CIDR)</a>
+          <a href="./index.html#ports">포트·방화벽 조회</a>
+          <a href="./index.html#ioc">관제·로그 IOC 추출</a>
+          <a href="./index.html#codec">인코딩·JWT·해시</a>
+          <a href="./index.html#password">비밀번호 생성기</a>
+          <a href="./phishing-check.html">피싱 문자·링크 진단</a>
+          <a href="https://modudot.com/about">사이트 소개</a>
+          <p class="nav-more-title">안내</p>
+          <a href="./guide-ports.html">네트워크 포트 가이드</a>
+          <a href="./privacy.html">개인정보 처리방침</a>
+          <a href="./terms.html">이용약관</a>
+          <button type="button" class="nav-more-action theme-toggle" id="theme-toggle-mobile" aria-label="다크 모드로 전환"><svg class="ico-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8.2 8.2 0 1 0 10.5 10.5z"/></svg><svg class="ico-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg><span class="theme-label">다크 모드로 전환</span></button>
+        </div>
+      </details>
+      <button class="nav-mobile-toggle" type="button" id="navMobileToggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-menu"><span aria-hidden="true"></span></button>
+    </nav>
+  </div>
+</header>
+
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="위치"><a href="./index.html">홈</a><span>›</span>사이트 소개</nav>
+      <h1>사이트 소개</h1>
+      <p class="sub">관제·인프라 현장에서 반복적으로 필요하지만, 매번 브라우저 검색이나 외부 사이트에 입력하기 꺼려졌던 계산·조회·변환 도구를 한 페이지에 모았습니다.</p>
+      <div class="meta"><span>운영 시작 2026-12-23</span><span>최종 수정 2027-01-02</span><span>도구 6종</span><span>100% 클라이언트 사이드</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="prose">
+        <h2>왜 만들었나요</h2>
+        <p>보안관제와 인프라 운영을 하다 보면 서브넷을 쪼개 방화벽 정책을 적거나, 로그에서 의심 IP와 해시를 뽑아 평판을 확인하거나, 전달받은 JWT의 만료 시각을 확인하는 일이 하루에도 몇 번씩 생깁니다. 그런데 로그에는 내부 IP·계정·자산 정보가 그대로 들어 있어, 정체를 알 수 없는 외부 웹 도구의 입력창에 붙여 넣기가 망설여집니다.</p>
+        <p>이 도구 모음은 <strong>입력값을 어느 서버로도 보내지 않는다</strong>는 원칙 하나로 만들었습니다. 계산·변환·추출은 모두 방문자의 브라우저 안에서 실행되고, 결과는 그 자리에서 화면에만 표시됩니다. 설치할 것도, 가입할 것도, 로그인할 것도 없습니다.</p>
+
+        <h2>제공하는 도구 6종</h2>
+        <div class="table-wrap">
+          <table class="data">
+            <thead>
+              <tr><th>도구</th><th>하는 일</th><th>주요 사용처</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>CIDR / 서브넷 계산기</strong></td><td>네트워크·브로드캐스트·호스트 범위·마스크·32비트 이진수 계산, 프리셋 9종</td><td class="dim">방화벽 정책·ACL 작성, 대역 분할, 주소 구분 확인</td></tr>
+              <tr><td><strong>포트·방화벽 조회</strong></td><td>주요 포트 60종의 용도·보안 위험·인하우스 방화벽 권장 정책 검색, 위험도 필터</td><td class="dim">신규 서버 인수인계, 취약점 점검 결과 해석</td></tr>
+              <tr><td><strong>관제·로그 IOC 추출</strong></td><td>로그에서 IPv4(공인/사설 분류)·도메인·URL·MD5/SHA-1/SHA-256 자동 추출·중복 제거</td><td class="dim">IDS·방화벽·프록시 로그 1차 정리, 평판 조회 링크</td></tr>
+              <tr><td><strong>인코딩·JWT·해시</strong></td><td>UTF-8 안전 Base64, URL 인코딩, JWT 구조·exp KST 변환, SHA-256/SHA-512</td><td class="dim">파라미터 확인, 토큰 만료 점검, 무결성 비교</td></tr>
+              <tr><td><strong>비밀번호 생성·강도 체크</strong></td><td>crypto.getRandomValues 기반 생성기, 엔트로피·취약 패턴 분석</td><td class="dim">장비·내부 계정 초기 비밀번호, 비밀번호 정책 점검</td></tr>
+              <tr><td><strong><a href="./phishing-check.html">피싱 문자·의심 링크 진단기</a></strong></td><td>문자·카톡의 의심 문구·URL에서 퓨니코드·단축 URL·사칭 도메인 불일치·유사 도메인·긴급 압박 문구를 정적 패턴으로 진단해 위험 점수(0~100)와 행동 가이드를 제시</td><td class="dim">피싱 문자·스미싱 링크 1차 확인, 전화·계좌 패턴 하이라이트</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>포트·방화벽 권장 정책을 실제 점검에 적용하는 순서는 <a href="./guide-ports.html">자주 쓰는 네트워크 포트 번호와 방화벽 점검 체크리스트</a> 가이드에 정리했습니다.</p>
+
+        <h2>설계 원칙</h2>
+        <ul>
+          <li><strong>로컬 우선(Local-first):</strong> 모든 도구 로직은 정적 페이지에 포함된 자바스크립트(<code>app.js</code>·<code>phishing.js</code>)로 동작합니다. 서버 API나 외부 라이브러리를 사용하지 않으며, 페이지에 외부에서 불러오는 스크립트는 운영 비용을 위한 Google AdSense 스크립트뿐입니다.</li>
+          <li><strong>도구 입력값의 자동 외부 요청 없음:</strong> IOC 평판 조회 링크(AbuseIPDB·VirusTotal)는 사용자가 버튼을 눌러 새 탭으로 여는 일반 링크일 뿐, 도구가 입력값을 외부로 보내지 않습니다. 입력값은 광고 사업자에게도 전달되지 않습니다.</li>
+          <li><strong>암호학적 난수:</strong> 비밀번호는 브라우저의 <code>crypto.getRandomValues</code>로 생성하며, 모듈로 편향을 줄이기 위해 거부 샘플링을 사용합니다.</li>
+          <li><strong>해시는 Web Crypto API로:</strong> SHA-256·SHA-512는 브라우저 내장 <code>crypto.subtle.digest</code>로 계산합니다.</li>
+          <li><strong>최소한의 저장:</strong> 브라우저 로컬 저장소에는 테마 설정(다크/라이트)만 저장합니다. 입력한 로그·비밀번호·JWT는 저장하지 않습니다.</li>
+          <li><strong>접근성:</strong> 키보드 탭 이동, 스크린 리더용 레이블, 색 대비, 모바일 반응형 레이아웃을 고려했습니다.</li>
+        </ul>
+
+        <h2>기술 스택</h2>
+        <p>별도 빌드 도구 없이 동작하는 정적 사이트입니다. HTML5, CSS3(사용자 정의 속성 기반 라이트/다크 테마), 바닐라 JavaScript(ES5 구문, 외부 런타임 의존성 없음)로 구성되며, GitHub Pages 같은 정적 호스팅 어디에나 폴더째 올려 운영할 수 있습니다.</p>
+
+        <h2>정확성에 대하여</h2>
+        <p>CIDR 계산은 IPv4 32비트 연산과 RFC 3021(/31)·단일 호스트(/32) 규칙을 따릅니다. 포트별 위험도와 방화벽 권장 정책은 일반적인 인하우스 환경을 전제로 한 참고안이며, <strong>법적·계약적 효력이 있는 보안 기준이 아닙니다</strong>. 실제 정책 수립 시에는 사내 정보보안 규정, 망분리·결재 절차, 자산 중요도와 벤더 문서를 함께 확인하세요.</p>
+        <p>JWT 디코더는 서명을 검증하지 않으므로 토큰의 진위 판단에 사용할 수 없습니다. 자세한 한계는 <a href="./terms.html">이용약관 및 면책 고지</a>에 적어 두었습니다.</p>
+
+        <h2>만든 사람</h2>
+        <p>정보보안 분야에서 보안관제·인프라 운영 실무를 하며, 매일 쓰는 작은 도구들을 직접 만들어 공개하고 있습니다. 코드와 개선 의견은 GitHub <a href="https://github.com/kmu0201" target="_blank" rel="noopener noreferrer">@kmu0201</a>에서 확인할 수 있습니다.</p>
+
+        <h2 id="contact">문의하기</h2>
+        <p>오류 제보, 기능 제안, 포트 정책에 대한 의견은 <a href="mailto:contact@modudot.com">contact@modudot.com</a> 또는 GitHub 저장소의 이슈(<a href="https://github.com/kmu0201/sec-toolkit/issues" target="_blank" rel="noopener noreferrer">github.com/kmu0201/sec-toolkit/issues</a>)로 남겨 주세요. 로그·비밀번호 같은 민감한 값을 문의나 이슈에 첨부하지 마세요.</p>
+
+        <div class="related mt-24">
+          <a href="./index.html">도구 사용하러 가기</a>
+          <a href="./privacy.html">개인정보 처리방침</a>
+          <a href="./terms.html">이용약관 및 면책 고지</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="./index.html">
+          <span class="brand-mark" aria-hidden="true">m</span>
+          <span class="brand-text">모두닷<small>네트워크·보안 도구</small></span>
+        </a>
+        <p class="small" style="margin-top:12px;color:#a9c1dd;">관제·인프라 현장에서 자주 쓰는 계산·조회·변환 도구 6종을 브라우저 안에서만 동작하도록 모은 무료 도구 모음입니다.</p>
+      </div>
+      <div>
+        <h3>도구</h3>
+        <ul>
+          <li><a href="./phishing-check.html">피싱 문자·링크 진단</a></li>
+          <li><a href="./index.html#cidr">CIDR / 서브넷 계산기</a></li>
+          <li><a href="./index.html#ports">포트·방화벽 조회</a></li>
+          <li><a href="./index.html#ioc">관제·로그 IOC 추출</a></li>
+          <li><a href="./index.html#codec">인코딩·JWT·해시</a></li>
+          <li><a href="./index.html#password">비밀번호 생성기</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>안내</h3>
+        <ul>
+          <li><a href="./guide-ports.html">포트·방화벽 실전 가이드</a></li>
+          <li><a href="./about.html">사이트 소개</a></li>
+          <li><a href="./privacy.html">개인정보 처리방침</a></li>
+          <li><a href="./terms.html">이용약관</a></li>
+          <li><a href="./about.html#contact">문의하기</a></li>
+          <li><a href="mailto:contact@modudot.com">contact@modudot.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span class="js-year">2027</span> 모두닷 · 네트워크·보안 도구. 계산·조회 결과는 참고용입니다.</span>
+      <span>최종 검토일 2027-01-02 · 100% 클라이언트 사이드</span>
+    </div>
+  </div>
+</footer>
+<script src="./app.js?v=18"></script>
+<script src="./pwa.js?v=18" defer></script>
+</body>
+</html>
